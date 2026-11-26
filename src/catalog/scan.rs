@@ -32,7 +32,7 @@ pub fn scan(dirs: &[PathBuf]) -> Vec<AppEntry> {
         let mut files = Vec::new();
         collect(dir, dir, 0, &mut files);
         for (id, path) in files {
-            if !seen.insert(id.clone()) {
+            if id.stem() == crate::NAMESPACE || !seen.insert(id.clone()) {
                 continue;
             }
             if let Some(entry) = read(id, path, &environment) {
@@ -120,5 +120,13 @@ mod tests {
             .iter()
             .find(|entry| entry.id.as_str() == "app.desktop");
         assert_eq!(app.map(|entry| entry.path.starts_with(&user.0)), Some(true));
+    }
+
+    #[test]
+    fn the_launchpad_does_not_list_itself() {
+        let system = Installed::new("itself", &[("crownpad.desktop", APP), ("app.desktop", APP)]);
+        let entries = scan(std::slice::from_ref(&system.0));
+        let ids: Vec<_> = entries.iter().map(|entry| entry.id.as_str()).collect();
+        assert_eq!(ids, ["app.desktop"]);
     }
 }
