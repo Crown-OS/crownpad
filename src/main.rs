@@ -10,7 +10,7 @@ shown when it is not running.";
 
 fn main() -> Result<()> {
     env_logger::Builder::from_env(
-        env_logger::Env::default().default_filter_or("info,resvg=error,usvg=error"),
+        env_logger::Env::default().default_filter_or("info,resvg=error,usvg=error,zbus=warn"),
     )
     .init();
     let request = match std::env::args().nth(1).as_deref() {
