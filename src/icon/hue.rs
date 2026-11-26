@@ -5,10 +5,12 @@ const SAMPLE_STRIDE: usize = 4;
 
 pub fn dominant_hue(rgba: &[u8]) -> Option<f32> {
     let (sum_x, sum_y, count) = rgba
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .step_by(SAMPLE_STRIDE)
-        .filter(|pixel| pixel[3] >= MIN_ALPHA)
-        .filter_map(|pixel| hue_of(pixel[0], pixel[1], pixel[2]))
+        .filter(|[_, _, _, alpha]| *alpha >= MIN_ALPHA)
+        .filter_map(|&[red, green, blue, _]| hue_of(red, green, blue))
         .fold((0.0f32, 0.0f32, 0u32), |(x, y, count), hue| {
             let radians = hue.to_radians();
             (x + radians.cos(), y + radians.sin(), count + 1)

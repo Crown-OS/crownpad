@@ -89,9 +89,14 @@ pub fn lift(cx: &mut Cx, pad: Pad, item: &Item, grip: Point, origin: Origin) {
     if let Some(path) = &path {
         items.push((URI_LIST.to_owned(), uri_list(path)));
     }
-    if !cx.start_drag(DragSource { items, icon, ..DragSource::default() }, move |cx, outcome| {
-        land(cx, pad, outcome)
-    }) {
+    if !cx.start_drag(
+        DragSource {
+            items,
+            icon,
+            ..DragSource::default()
+        },
+        move |cx, outcome| land(cx, pad, outcome),
+    ) {
         return;
     }
     let gap = pad

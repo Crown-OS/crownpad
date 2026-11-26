@@ -118,8 +118,10 @@ fn first_non_default_environment(gpus: &[GpuDescription]) -> Environment {
         })
         .collect();
     texts
-        .chunks_exact(2)
-        .map(|pair| (pair[0].to_owned(), pair[1].to_owned()))
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|[name, value]| ((*name).to_owned(), (*value).to_owned()))
         .collect()
 }
 
