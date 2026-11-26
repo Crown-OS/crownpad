@@ -25,8 +25,9 @@ use settings::PadSettings;
 const NAMESPACE: &str = "crownpad";
 const FALLBACK_SIZE: (u32, u32) = (1280, 800);
 
-pub fn app() -> Result<()> {
-    let remote = ipc::serve()?;
+/// Runs the launchpad, shown or hidden at start.
+pub fn app(shown: bool) -> Result<()> {
+    let remote = ipc::serve(shown)?;
     util::non_default_gpu::probe();
     let settings: PadSettings = crownconfig::load_section(PadSettings::SECTION);
     let layout: Layout = crownconfig::load_section(Layout::SECTION);

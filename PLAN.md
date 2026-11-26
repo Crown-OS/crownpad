@@ -15,6 +15,7 @@ crownos-ipc (tokio adapter) for show/hide/toggle. Backdrop and trays use crownui
        desktop-entry catalog, icon decode, pure library model (pages, folders), tests.
 2. [x] Shell: fullscreen overlay layer, show/hide spring driving the thick material,
        keyboard interactivity + input region follow visibility, IPC server + crownpadctl,
+       `crownpad` starts hidden for `session_startup`, `crownpad toggle` starts it shown if it is not running,
        Esc / click-empty closes, launch detached through `setsid`.
 3. [x] Grid: paged mode with page dots, wheel / swipe / drag paging, Ctrl+←/→,
        vertical scroll mode, auto icon size from rows × columns and surface size.
@@ -34,7 +35,7 @@ crownos-ipc (tokio adapter) for show/hide/toggle. Backdrop and trays use crownui
        hidden-app restore, uninstall (pacman / flatpak via pkexec) with confirmation.
 10. [x] Settings sheet inside the pad (kit widgets), live-follow of every config edit,
         reopen position (last / first / first after delay), label toggles.
-11. [~] Polish: clippy -D warnings and 61 tests pass; VRAM of the always-mapped fullscreen surface not yet profiled.
+11. [~] Polish: clippy -D warnings and 69 tests pass; VRAM of the always-mapped fullscreen surface not yet profiled.
 
 ## Out of scope (macOS-only or compositor-owned)
 F4 key, pinch / hot-corner triggers, Dock-menu app list, display selection
