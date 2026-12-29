@@ -38,12 +38,13 @@ impl Library {
             layout.append(item);
         }
 
-        let mut newcomers: Vec<&DesktopId> = apps
-            .keys()
-            .filter(|id| !hidden.contains(*id) && !placed.contains(*id))
+        let mut newcomers: Vec<_> = apps
+            .values()
+            .filter(|app| !hidden.contains(app.id()) && !placed.contains(app.id()))
+            .map(|app| (app.name().to_lowercase(), app.id()))
             .collect();
-        newcomers.sort_unstable_by_key(|id| apps.get(*id).map(|app| app.name().to_lowercase()));
-        for id in newcomers {
+        newcomers.sort_unstable();
+        for (_, id) in newcomers {
             layout.first_seen.entry(id.clone()).or_insert(now);
             layout.append(Item::App(id.clone()));
         }
@@ -100,6 +101,22 @@ mod tests {
             library.layout().first_seen.get(&DesktopId::new("a")),
             Some(&7)
         );
+    }
+
+    #[test]
+    fn same_named_apps_have_a_stable_grid_and_search_order() {
+        let ids = ["a", "b", "c", "d", "e", "f", "g", "h"];
+        let entries = ids.iter().rev().map(|id| entry(id, "Editor")).collect();
+        let library = Library::new(entries, Layout::default(), 4, 0);
+        assert_eq!(
+            library.pages(),
+            [
+                vec![app("a"), app("b"), app("c"), app("d")],
+                vec![app("e"), app("f"), app("g"), app("h")],
+            ]
+        );
+        let query = crate::search::Query::new("editor");
+        assert_eq!(library.search(&query, false), ids.map(DesktopId::new));
     }
 
     #[test]

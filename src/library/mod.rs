@@ -104,6 +104,7 @@ impl Library {
             right_score
                 .cmp(left_score)
                 .then_with(|| left.name().cmp(right.name()))
+                .then_with(|| left.id().cmp(right.id()))
         });
         matches
             .into_iter()
